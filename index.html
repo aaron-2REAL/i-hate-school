@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I HATE SCHOOL</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #ff0000;
+    filter: blur(180px);
+    opacity: 0.13;
+    border-radius: 50%;
+}
+
+.container {
+    position: relative;
+    text-align: center;
+    padding: 30px;
+    animation: appear 1.2s ease;
+}
+
+.small {
+    color: #ff3030;
+    letter-spacing: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(55px, 12vw, 125px);
+    font-weight: 1000;
+    line-height: 0.9;
+    letter-spacing: -7px;
+    text-transform: uppercase;
+}
+
+h1 span {
+    display: block;
+    color: #ff2424;
+    text-shadow: 0 0 35px #ff000055;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-top: 35px;
+    text-transform: uppercase;
+}
+
+.line {
+    width: 65px;
+    height: 3px;
+    background: #ff2424;
+    margin: 30px auto;
+}
+
+.footer {
+    color: #444;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 500px) {
+    h1 { letter-spacing: -3px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="small">WELCOME TO MY WORLD</div>
+
+    <h1>
+        I HATE
+        <span>SCHOOL.</span>
+    </h1>
+
+    <div class="line"></div>
+
+    <div class="subtitle">
+        No motivation. No interest. Just tired.
+    </div>
+
+    <div class="footer" style="margin-top:60px">
+        TOO MUCH HOMEWORK. NOT ENOUGH LIFE.
+    </div>
+</div>
+
+</body>
+</html>
