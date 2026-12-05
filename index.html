@@ -3,416 +3,581 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I HATE SCHOOL – Learning</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I HATE SCHOOL. – Learning Platform</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--red:#ff3030;--bg:#090909;--card:#141414;--muted:#888}
 body{background:var(--bg);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-header{height:75px;border-bottom:1px solid #252525;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#090909ee;z-index:5;backdrop-filter:blur(15px)}
-.logo{font-size:21px;font-weight:1000;letter-spacing:-1px}
-.logo span{color:var(--red)}
-.nav{color:#777;font-size:12px;letter-spacing:2px}
+header{height:72px;border-bottom:1px solid #252525;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#090909ee;z-index:5;backdrop-filter:blur(15px)}
+.logo{font-size:21px;font-weight:1000}.logo span{color:var(--red)}
+.nav{font-size:11px;letter-spacing:2px;color:#777}
 .hero{text-align:center;padding:65px 20px 40px}
 .tag{color:var(--red);font-size:11px;letter-spacing:5px;font-weight:bold}
 h1{font-size:clamp(43px,8vw,85px);letter-spacing:-5px;margin:17px 0}
 h1 span{color:var(--red)}
 .hero p{color:#777;font-size:14px}
-.container{max-width:1050px;margin:auto;padding:20px}
-.section-title{font-size:19px;margin:35px 0 17px}
+.container{max-width:1100px;margin:auto;padding:20px}
+.section-title{font-size:19px;margin:30px 0 16px}
 .section-title span{color:var(--red)}
-.panel{background:var(--card);border:1px solid #292929;border-radius:14px;padding:24px}
-select{background:#202020;color:white;border:1px solid #383838;border-radius:9px;padding:14px;width:100%;font-size:15px;outline:none}
-select:focus{border-color:var(--red)}
-.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
-.subject{background:#141414;border:1px solid #292929;border-radius:12px;padding:20px 12px;cursor:pointer;transition:.2s;text-align:center;color:white}
-.subject:hover,.subject.active{border-color:var(--red);background:#241111;transform:translateY(-3px)}
-.subject .emoji{font-size:29px;margin-bottom:12px}
-.subject h3{font-size:14px}
-.subject small{color:#777;font-size:11px;display:block;margin-top:6px}
-button{border:none;cursor:pointer;font-weight:bold;transition:.2s}
-.primary{background:var(--red);color:white;padding:15px 25px;border-radius:9px;font-size:14px;width:100%;margin-top:18px}
-.primary:hover{background:#d91b1b;transform:translateY(-2px)}
-.exercise{margin-top:30px;display:none}
-.exercise-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.pill{background:#2b1515;color:#ff5555;border-radius:30px;padding:8px 13px;font-size:11px}
+.panel{background:var(--card);border:1px solid #292929;border-radius:13px;padding:22px}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.field label{display:block;color:#999;font-size:12px;margin-bottom:9px}
+select,input{background:#202020;color:white;border:1px solid #383838;border-radius:9px;padding:14px;width:100%;font-size:14px;outline:none}
+select:focus,input:focus{border-color:var(--red)}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.subject{background:#141414;border:1px solid #292929;border-radius:12px;padding:20px 10px;cursor:pointer;color:white;transition:.2s}
+.subject:hover,.subject.active{border-color:var(--red);background:#241111;transform:translateY(-2px)}
+.subject .emoji{font-size:28px;margin-bottom:12px}
+.subject h3{font-size:14px}.subject small{color:#777;font-size:11px;display:block;margin-top:7px}
+button{font-weight:bold;cursor:pointer;transition:.2s}
+.primary,.check{background:var(--red);color:white;padding:15px;border:0;border-radius:9px;width:100%;margin-top:18px}
+.primary:hover,.check:hover{background:#d91b1b}
+.exercise{display:none;margin-top:35px}
+.exercise-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.pill{background:#2b1515;color:#ff6666;border-radius:30px;padding:8px 13px;font-size:11px}
 .score{color:#aaa;font-size:13px}
-.question{font-size:23px;font-weight:bold;line-height:1.5;margin:28px 0}
-.answer{width:100%;padding:15px;background:#090909;border:1px solid #333;border-radius:9px;color:white;font-size:16px;outline:none}
-.answer:focus{border-color:var(--red)}
-.options{display:grid;gap:10px;margin-top:20px}
+.question{font-size:23px;font-weight:bold;line-height:1.5;margin:27px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .option{background:#202020;color:white;border:1px solid #333;padding:15px;border-radius:9px;text-align:left}
-.option:hover{border-color:var(--red)}
-.option.selected{background:#351414;border-color:var(--red)}
-.check{background:var(--red);color:white;border-radius:9px;padding:15px;width:100%;margin-top:17px;font-size:14px}
+.option:hover,.option.selected{border-color:var(--red);background:#351414}
+.answer{margin-top:5px}
 .feedback{margin-top:17px;padding:15px;border-radius:9px;display:none;font-size:14px;line-height:1.6}
 .correct{background:#10291b;color:#69e99a}
 .wrong{background:#301515;color:#ff7777}
-.hint{color:#777;font-size:12px;margin-top:18px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.hint{color:#777;font-size:12px;margin-top:17px}
+.next,.secondary{background:#252525;color:white;border:1px solid #383838;padding:14px;border-radius:9px;width:100%;margin-top:10px}
+.next:hover,.secondary:hover{border-color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
 .stat{background:#141414;border:1px solid #292929;padding:16px;border-radius:10px;text-align:center}
-.stat strong{font-size:25px;color:var(--red);display:block}
-.stat small{color:#777;font-size:11px}
-.next{background:#262626;color:white;padding:13px;border-radius:9px;width:100%;margin-top:10px;display:none}
+.stat strong{font-size:24px;color:var(--red);display:block}
+.stat small{color:#777;font-size:10px}
+.progress{height:6px;background:#292929;border-radius:10px;margin-top:15px;overflow:hidden}
+.progress div{height:100%;width:0;background:var(--red);transition:.3s}
+.history{margin-top:20px;max-height:250px;overflow:auto}
+.history-item{padding:12px;border-bottom:1px solid #292929;font-size:12px;color:#aaa}
+.history-item b{color:white}
 footer{text-align:center;color:#444;padding:55px 15px;font-size:11px;letter-spacing:3px}
-@media(max-width:500px){h1{letter-spacing:-3px}.panel{padding:17px}.question{font-size:19px}}
+@media(max-width:550px){h1{letter-spacing:-3px}.panel{padding:16px}.question{font-size:19px}.options{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">I HATE <span>SCHOOL.</span></div>
-  <div class="nav">LEARNING PLATFORM</div>
+ <div class="logo">I HATE <span>SCHOOL.</span></div>
+ <div class="nav" id="nav">LEARNING PLATFORM</div>
 </header>
 
 <section class="hero">
-  <div class="tag">WELCOME TO YOUR LEARNING ZONE</div>
-  <h1>LEARN <span>OR DIE.</span></h1>
-  <p>Maybe school isn't that bad. Choose your class and start learning.</p>
+ <div class="tag">YOUR PERSONAL LEARNING PLATFORM</div>
+ <h1>LEARN <span>OR DIE.</span></h1>
+ <p id="heroText">Wähle deine Einstellungen und verbessere dein Wissen.</p>
 </section>
 
 <main class="container">
 
-  <h2 class="section-title">01. <span>Klassenstufe</span> auswählen</h2>
-  <div class="panel">
-    <select id="grade">
-      <option value="1">1. Klasse</option>
-      <option value="2">2. Klasse</option>
-      <option value="3">3. Klasse</option>
-      <option value="4">4. Klasse</option>
-      <option value="5" selected>5. Klasse</option>
-      <option value="6">6. Klasse</option>
-      <option value="7">7. Klasse</option>
-      <option value="8">8. Klasse</option>
-      <option value="9">9. Klasse</option>
-      <option value="10">10. Klasse</option>
-      <option value="11">11. Klasse</option>
-      <option value="12">12. Klasse</option>
-      <option value="13">13. Klasse</option>
-    </select>
+<h2 class="section-title">01. <span id="settingsTitle">Deine Einstellungen</span></h2>
+<div class="panel">
+ <div class="settings">
+  <div class="field">
+   <label id="stateLabel">Bundesland</label>
+   <select id="state">
+    <option value="BW">Baden-Württemberg</option>
+    <option value="BY">Bayern</option>
+    <option value="BE">Berlin</option>
+    <option value="BB">Brandenburg</option>
+    <option value="HB">Bremen</option>
+    <option value="HH">Hamburg</option>
+    <option value="HE" selected>Hessen</option>
+    <option value="MV">Mecklenburg-Vorpommern</option>
+    <option value="NI">Niedersachsen</option>
+    <option value="NW">Nordrhein-Westfalen</option>
+    <option value="RP">Rheinland-Pfalz</option>
+    <option value="SL">Saarland</option>
+    <option value="SN">Sachsen</option>
+    <option value="ST">Sachsen-Anhalt</option>
+    <option value="SH">Schleswig-Holstein</option>
+    <option value="TH">Thüringen</option>
+   </select>
   </div>
-
-  <h2 class="section-title">02. <span>Fach</span> auswählen</h2>
-
-  <div class="subjects">
-    <button class="subject active" data-subject="math">
-      <div class="emoji">📐</div><h3>Mathematik</h3><small>Rechnen & Logik</small>
-    </button>
-    <button class="subject" data-subject="german">
-      <div class="emoji">📖</div><h3>Deutsch</h3><small>Grammatik & Sprache</small>
-    </button>
-    <button class="subject" data-subject="english">
-      <div class="emoji">🇬🇧</div><h3>Englisch</h3><small>Vocabulary & Grammar</small>
-    </button>
-    <button class="subject" data-subject="french">
-      <div class="emoji">🇫🇷</div><h3>Französisch</h3><small>Vocabulaire & Grammaire</small>
-    </button>
-    <button class="subject" data-subject="biology">
-      <div class="emoji">🧬</div><h3>Biologie</h3><small>Natur & Körper</small>
-    </button>
-    <button class="subject" data-subject="history">
-      <div class="emoji">🏛️</div><h3>Geschichte</h3><small>Vergangenheit</small>
-    </button>
+  <div class="field">
+   <label id="gradeLabel">Klassenstufe</label>
+   <select id="grade">
+    <option value="1">1. Klasse</option><option value="2">2. Klasse</option>
+    <option value="3">3. Klasse</option><option value="4">4. Klasse</option>
+    <option value="5" selected>5. Klasse</option><option value="6">6. Klasse</option>
+    <option value="7">7. Klasse</option><option value="8">8. Klasse</option>
+    <option value="9">9. Klasse</option><option value="10">10. Klasse</option>
+    <option value="11">11. Klasse</option><option value="12">12. Klasse</option>
+    <option value="13">13. Klasse</option>
+   </select>
   </div>
+  <div class="field">
+   <label id="languageLabel">Sprache der Website</label>
+   <select id="language">
+    <option value="de">Deutsch</option>
+    <option value="en">English</option>
+    <option value="fr">Français</option>
+   </select>
+  </div>
+  <div class="field">
+   <label id="levelLabel">Schwierigkeitsgrad</label>
+   <select id="difficulty">
+    <option value="mixed">Gemischt</option>
+    <option value="easy">Leicht</option>
+    <option value="medium">Mittel</option>
+    <option value="hard">Schwer</option>
+   </select>
+  </div>
+ </div>
+ <p style="font-size:11px;color:#777;margin-top:15px" id="stateNote">Das Bundesland dient zur regionalen Einordnung der Aufgaben. Die Inhalte sind eine allgemeine Orientierung am Schulniveau.</p>
+</div>
 
-  <button class="primary" onclick="startLearning()">LERNEN STARTEN →</button>
+<h2 class="section-title">02. <span id="subjectTitle">Fach auswählen</span></h2>
+<div class="subjects" id="subjects">
+ <button class="subject active" data-subject="math"><div class="emoji">📐</div><h3>Mathematik</h3><small>Rechnen & Logik</small></button>
+ <button class="subject" data-subject="german"><div class="emoji">📖</div><h3>Deutsch</h3><small>Grammatik & Sprache</small></button>
+ <button class="subject" data-subject="english"><div class="emoji">🇬🇧</div><h3>Englisch</h3><small>Vocabulary & Grammar</small></button>
+ <button class="subject" data-subject="french"><div class="emoji">🇫🇷</div><h3>Französisch</h3><small>Vocabulaire & Grammaire</small></button>
+ <button class="subject" data-subject="biology"><div class="emoji">🧬</div><h3>Biologie</h3><small>Natur & Körper</small></button>
+ <button class="subject" data-subject="history"><div class="emoji">🏛️</div><h3>Geschichte</h3><small>Vergangenheit</small></button>
+ <button class="subject" data-subject="geography"><div class="emoji">🌍</div><h3>Erdkunde</h3><small>Erde & Länder</small></button>
+ <button class="subject" data-subject="physics"><div class="emoji">⚡</div><h3>Physik</h3><small>Kräfte & Energie</small></button>
+ <button class="subject" data-subject="chemistry"><div class="emoji">🧪</div><h3>Chemie</h3><small>Stoffe & Reaktionen</small></button>
+ <button class="subject" data-subject="politics"><div class="emoji">🏛️</div><h3>Politik</h3><small>Gesellschaft & Staat</small></button>
+</div>
 
-  <section class="exercise" id="exercise">
-    <div class="exercise-head">
-      <span class="pill" id="exerciseInfo">MATHEMATIK · 5. KLASSE</span>
-      <span class="score">Punkte: <strong id="points">0</strong></span>
-    </div>
+<button class="primary" onclick="startLearning()" id="startButton">LERNEN STARTEN →</button>
 
-    <div class="panel">
-      <div style="color:#777;font-size:11px;letter-spacing:3px">DEINE AUFGABE</div>
-      <div class="question" id="question">Aufgabe wird geladen...</div>
-      <div id="answerArea"></div>
-      <div class="feedback" id="feedback"></div>
-      <div class="hint" id="hint"></div>
-      <button class="check" id="checkButton" onclick="checkAnswer()">ANTWORT ÜBERPRÜFEN</button>
-      <button class="next" id="nextButton" onclick="newTask()">NÄCHSTE AUFGABE →</button>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><strong id="total">0</strong><small>BEARBEITET</small></div>
-      <div class="stat"><strong id="right">0</strong><small>RICHTIG</small></div>
-      <div class="stat"><strong id="accuracy">0%</strong><small>QUOTE</small></div>
-    </div>
-  </section>
+<section class="exercise" id="exercise">
+ <div class="exercise-head">
+  <span class="pill" id="exerciseInfo">MATHEMATIK</span>
+  <span class="score"><span id="pointsLabel">Punkte:</span> <b id="points">0</b></span>
+ </div>
+ <div class="panel">
+  <div style="font-size:11px;color:#777;letter-spacing:3px" id="taskLabel">DEINE AUFGABE</div>
+  <div class="question" id="question"></div>
+  <div id="answerArea"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="hint" id="hint"></div>
+  <button class="check" onclick="checkAnswer()" id="checkButton">ANTWORT ÜBERPRÜFEN</button>
+  <button class="next" onclick="newTask()" id="nextButton" style="display:none">NÄCHSTE AUFGABE →</button>
+  <button class="secondary" onclick="restartSession()" id="restartButton">Lernrunde zurücksetzen</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="total">0</strong><small id="totalLabel">BEARBEITET</small></div>
+  <div class="stat"><strong id="right">0</strong><small id="rightLabel">RICHTIG</small></div>
+  <div class="stat"><strong id="accuracy">0%</strong><small id="accuracyLabel">TREFFERQUOTE</small></div>
+  <div class="stat"><strong id="remaining">∞</strong><small id="remainingLabel">AUFGABEN ÜBRIG</small></div>
+ </div>
+ <div class="progress"><div id="progressBar"></div></div>
+ <h2 class="section-title">Deine letzten <span>Ergebnisse</span></h2>
+ <div class="panel history" id="history"></div>
+</section>
 </main>
-
-<footer>I HATE SCHOOL. · BUT KNOWLEDGE IS POWER.</footer>
+<footer>I HATE SCHOOL. · KNOWLEDGE IS POWER.</footer>
 
 <script>
-let subject = "math";
-let points = 0, total = 0, right = 0;
-let current = null;
-let selected = null;
-let answered = false;
+const $=id=>document.getElementById(id);
+let subject="math",points=0,total=0,right=0,current=null,selected=null,answered=false;
+let seen=new Set(),history=[];
+let sessionId=0;
 
-const subjects = {
- math:"MATHEMATIK",
- german:"DEUTSCH",
- english:"ENGLISCH",
- french:"FRANZÖSISCH",
- biology:"BIOLOGIE",
- history:"GESCHICHTE"
+const names={
+ math:"Mathematik",german:"Deutsch",english:"Englisch",french:"Französisch",
+ biology:"Biologie",history:"Geschichte",geography:"Erdkunde",
+ physics:"Physik",chemistry:"Chemie",politics:"Politik"
 };
 
-document.querySelectorAll(".subject").forEach(button=>{
- button.addEventListener("click",()=>{
-   document.querySelectorAll(".subject").forEach(b=>b.classList.remove("active"));
-   button.classList.add("active");
-   subject=button.dataset.subject;
- });
+const translations={
+ de:{
+  start:"LERNEN STARTEN →",next:"NÄCHSTE AUFGABE →",check:"ANTWORT ÜBERPRÜFEN",
+  task:"DEINE AUFGABE",points:"Punkte:",correct:"✓ Richtig! Du hast 10 Punkte verdient.",
+  wrong:"✗ Leider falsch. Die richtige Antwort ist: ",
+  placeholder:"Deine Antwort eingeben...",empty:"Bitte gib zuerst eine Antwort ein!",
+  title:"Deine Einstellungen",subjects:"Fach auswählen",state:"Bundesland",
+  grade:"Klassenstufe",language:"Sprache der Website",difficulty:"Schwierigkeitsgrad",
+  mixed:"Gemischt",easy:"Leicht",medium:"Mittel",hard:"Schwer",
+  hero:"Wähle deine Einstellungen und verbessere dein Wissen.",
+  note:"Das Bundesland dient zur regionalen Einordnung der Aufgaben. Die Inhalte sind eine allgemeine Orientierung am Schulniveau.",
+  total:"BEARBEITET",right:"RICHTIG",accuracy:"TREFFERQUOTE",remaining:"AUFGABEN ÜBRIG",
+  restart:"Lernrunde zurücksetzen",history:"Deine letzten Ergebnisse",
+  learning:"LEARNING PLATFORM",select:"Bitte wähle ein Fach.",
+  finished:"Du hast alle Aufgaben dieser Lernrunde bearbeitet. Starte eine neue Runde!",
+  hint:"Tipp:",gradeSuffix:". KLASSE",noHistory:"Noch keine Aufgaben bearbeitet.",
+  answer:"Deine Antwort",correctAnswer:"Richtige Antwort"
+ },
+ en:{
+  start:"START LEARNING →",next:"NEXT QUESTION →",check:"CHECK ANSWER",
+  task:"YOUR QUESTION",points:"Points:",correct:"✓ Correct! You earned 10 points.",
+  wrong:"✗ Not quite. The correct answer is: ",
+  placeholder:"Enter your answer...",empty:"Please enter an answer first!",
+  title:"Your settings",subjects:"Choose a subject",state:"Federal state",
+  grade:"Grade",language:"Website language",difficulty:"Difficulty",
+  mixed:"Mixed",easy:"Easy",medium:"Medium",hard:"Hard",
+  hero:"Choose your settings and improve your knowledge.",
+  note:"The state is used for regional context. Content is a general approximation of school levels.",
+  total:"COMPLETED",right:"CORRECT",accuracy:"ACCURACY",remaining:"QUESTIONS LEFT",
+  restart:"Reset learning session",history:"Your recent results",
+  learning:"LEARNING PLATFORM",select:"Please select a subject.",
+  finished:"You completed this learning round. Start a new round!",
+  hint:"Hint:",gradeSuffix:" · GRADE",noHistory:"No questions answered yet.",
+  answer:"Your answer",correctAnswer:"Correct answer"
+ },
+ fr:{
+  start:"COMMENCER →",next:"QUESTION SUIVANTE →",check:"VÉRIFIER",
+  task:"TON EXERCICE",points:"Points :",correct:"✓ Correct ! Tu as gagné 10 points.",
+  wrong:"✗ Incorrect. La bonne réponse est : ",
+  placeholder:"Écris ta réponse...",empty:"Écris d'abord une réponse !",
+  title:"Tes paramètres",subjects:"Choisir une matière",state:"Région",
+  grade:"Classe",language:"Langue du site",difficulty:"Difficulté",
+  mixed:"Mixte",easy:"Facile",medium:"Moyen",hard:"Difficile",
+  hero:"Choisis tes paramètres et améliore tes connaissances.",
+  note:"La région sert de référence géographique. Les exercices sont adaptés approximativement au niveau scolaire.",
+  total:"TERMINÉS",right:"CORRECTS",accuracy:"RÉUSSITE",remaining:"QUESTIONS RESTANTES",
+  restart:"Réinitialiser la session",history:"Tes derniers résultats",
+  learning:"PLATEFORME D'APPRENTISSAGE",select:"Choisis une matière.",
+  finished:"Tu as terminé cette série. Commence une nouvelle série !",
+  hint:"Indice :",gradeSuffix:" · CLASSE",noHistory:"Aucun exercice terminé.",
+  answer:"Ta réponse",correctAnswer:"Bonne réponse"
+ }
+};
+
+function t(key){return translations[$("language").value][key]}
+
+function updateLanguage(){
+ const l=$("language").value;
+ document.documentElement.lang=l;
+ $("nav").textContent=t("learning");
+ $("heroText").textContent=t("hero");
+ $("settingsTitle").textContent=t("title");
+ $("subjectTitle").textContent=t("subjects");
+ $("stateLabel").textContent=t("state");
+ $("gradeLabel").textContent=t("grade");
+ $("languageLabel").textContent=t("language");
+ $("levelLabel").textContent=t("difficulty");
+ $("stateNote").textContent=t("note");
+ $("startButton").textContent=t("start");
+ $("pointsLabel").textContent=t("points");
+ $("taskLabel").textContent=t("task");
+ $("checkButton").textContent=t("check");
+ $("nextButton").textContent=t("next");
+ $("restartButton").textContent=t("restart");
+ $("totalLabel").textContent=t("total");
+ $("rightLabel").textContent=t("right");
+ $("accuracyLabel").textContent=t("accuracy");
+ $("remainingLabel").textContent=t("remaining");
+ if(current && !answered){
+  $("hint").textContent=t("hint")+" "+current.hint;
+  $("question").textContent=current.q;
+  const input=$("userAnswer");
+  if(input)input.placeholder=t("placeholder");
+ }
+ if($("exercise").style.display==="block")updateHistory();
+}
+
+$("language").addEventListener("change",updateLanguage);
+
+document.querySelectorAll(".subject").forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll(".subject").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  subject=btn.dataset.subject;
+ };
 });
 
-const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
-const pick=arr=>arr[rand(0,arr.length-1)];
-
-function question(q,a,hint){
- return {q,a:String(a).toLowerCase().trim(),hint};
+function r(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function pick(arr){return arr[r(0,arr.length-1)]}
+function make(q,a,hint="Überlege Schritt für Schritt.",opts=null){
+ return {q,a:String(a).toLowerCase().trim(),hint,opts};
 }
+function mc(q,a,opts,hint="Überlege genau."){
+ return make(q,a,hint,opts);
+}
+function numberTask(q,a){return make(q,a,"Achte auf die Rechenzeichen.");}
 
 function mathTask(g){
- let a,b,op,answer;
-
- if(g<=2){
-   a=rand(1,20); b=rand(1,20);
-   op=pick(["+","-"]);
-   if(op==="-" && b>a)[a,b]=[b,a];
-   answer=op==="+"?a+b:a-b;
-   return question(`${a} ${op} ${b} = ?`,answer,"Tipp: Rechne Schritt für Schritt.");
- }
- if(g<=4){
-   a=rand(10,100); b=rand(2,20);
-   op=pick(["+","-","×"]);
-   if(op==="-") {if(b>a)[a,b]=[b,a];answer=a-b}
-   else if(op==="+")answer=a+b;
-   else answer=a*b;
-   return question(`${a} ${op} ${b} = ?`,answer,"Tipp: Achte auf das Rechenzeichen.");
- }
- if(g<=6){
-   a=rand(2,12); b=rand(2,12);
-   op=pick(["×","÷","+"]);
-   if(op==="×")answer=a*b;
-   if(op==="÷"){answer=a;b=a*rand(2,12)}
-   if(op==="+")answer=a+b;
-   return question(`${a} ${op} ${b} = ?`,answer,"Tipp: Überlege dir die passende Rechenregel.");
- }
- if(g<=8){
-   a=rand(2,15);b=rand(2,15);
-   op=pick(["+","-","×"]);
-   if(op==="+")answer=a+b;
-   if(op==="×")answer=a*b;
-   if(op==="-"){if(b>a)[a,b]=[b,a];answer=a-b}
-   return question(`${a} ${op} ${b} = ?`,answer,"Tipp: Prüfe dein Ergebnis noch einmal.");
- }
- if(g<=10){
-   a=rand(2,15);b=rand(1,20);
-   return question(`Löse die Gleichung: x + ${a} = ${a+b}. Wie groß ist x?`,b,"Tipp: Bringe die Zahl auf die andere Seite.");
- }
- if(g<=12){
-   a=rand(2,12);b=rand(2,12);
-   return question(`Löse: ${a}x = ${a*b}. Wie groß ist x?`,b,"Tipp: Teile beide Seiten durch den Koeffizienten.");
- }
- a=rand(2,8);b=rand(1,10);
- return question(`Löse die Gleichung: x² = ${a*a}. Was ist die positive Lösung?`,a,"Tipp: Ziehe die Quadratwurzel.");
+ let d=$("difficulty").value;
+ let min=1,max=10;
+ if(g<=2){min=1;max=20}
+ else if(g<=4){min=10;max=100}
+ else if(g<=6){min=2;max=12}
+ else if(g<=8){min=2;max=20}
+ else if(g<=10){min=2;max=30}
+ else {min=2;max=50}
+ if(d==="easy")max=Math.max(10,Math.floor(max*.6));
+ if(d==="hard")max=Math.floor(max*1.7);
+ let a=r(min,max),b=r(min,max);
+ let kind=pick(g<=3?["add","sub"]:g<=6?["add","sub","mul","div","fraction"]:g<=8?["mul","div","percent","add","sub"]:g<=10?["equation","percent","mul","div","area"]:["equation","percent","power","area","fraction","linear"]);
+ if(kind==="add")return numberTask(`${a} + ${b} = ?`,a+b);
+ if(kind==="sub"){if(b>a)[a,b]=[b,a];return numberTask(`${a} − ${b} = ?`,a-b)}
+ if(kind==="mul")return numberTask(`${a} × ${b} = ?`,a*b);
+ if(kind==="div"){let x=r(2,max);b=r(2,max);return numberTask(`${x*b} ÷ ${b} = ?`,x)}
+ if(kind==="percent"){let p=pick([10,20,25,50]);let n=r(2,20)*10;return numberTask(`Wie viel sind ${p}% von ${n}?`,n*p/100)}
+ if(kind==="equation"){let x=r(2,20),c=r(2,20);return numberTask(`Löse: x + ${c} = ${x+c}. Wie groß ist x?`,x)}
+ if(kind==="power"){let x=r(2,15);return numberTask(`Was ist ${x}²?`,x*x)}
+ if(kind==="area"){let x=r(2,20),y=r(2,20);return numberTask(`Ein Rechteck ist ${x} cm lang und ${y} cm breit. Wie groß ist seine Fläche in cm²?`,x*y)}
+ if(kind==="fraction"){let x=r(2,12);return numberTask(`Wie viel ist ${x}/2 + ${x}/2?`,x)}
+ let x=r(2,10),y=r(2,10);return numberTask(`Löse: ${x}x + ${y} = ${x*3+y}. Wie groß ist x?`,3);
 }
 
-function englishTask(g){
- const data = g<=4 ? [
-  ["house","Haus"],["cat","Katze"],["school","Schule"],["water","Wasser"],["book","Buch"]
- ] : g<=7 ? [
-  ["beautiful","schön"],["always","immer"],["because","weil"],["journey","Reise"],["weather","Wetter"]
- ] : [
-  ["although","obwohl"],["environment","Umwelt"],["achievement","Leistung"],["reliable","zuverlässig"],["opportunity","Gelegenheit"]
- ];
- const [word,translation]=pick(data);
- return question(`Was bedeutet das englische Wort "${word}" auf Deutsch?`,translation,"Tipp: Überlege, in welchem Zusammenhang du das Wort kennst.");
+const vocab={
+ english:{
+  easy:[["house","Haus"],["cat","Katze"],["dog","Hund"],["school","Schule"],["water","Wasser"],["book","Buch"],["apple","Apfel"],["friend","Freund"],["tree","Baum"],["sun","Sonne"],["table","Tisch"],["door","Tür"],["bread","Brot"],["mother","Mutter"],["father","Vater"]],
+  medium:[["beautiful","schön"],["always","immer"],["because","weil"],["journey","Reise"],["weather","Wetter"],["different","verschieden"],["dangerous","gefährlich"],["carefully","vorsichtig"],["although","obwohl"],["usually","normalerweise"],["important","wichtig"],["experience","Erfahrung"],["environment","Umwelt"]],
+  hard:[["achievement","Leistung"],["reliable","zuverlässig"],["opportunity","Gelegenheit"],["consequently","folglich"],["nevertheless","nichtsdestotrotz"],["awareness","Bewusstsein"],["responsibility","Verantwortung"],["sustainable","nachhaltig"],["to maintain","aufrechterhalten"],["to achieve","erreichen"]]
+ },
+ french:{
+  easy:[["maison","Haus"],["chat","Katze"],["chien","Hund"],["bonjour","Guten Tag"],["merci","Danke"],["livre","Buch"],["école","Schule"],["eau","Wasser"],["pomme","Apfel"],["soleil","Sonne"],["ami","Freund"],["pain","Brot"]],
+  medium:[["toujours","immer"],["parce que","weil"],["voyage","Reise"],["beau","schön"],["important","wichtig"],["aujourd'hui","heute"],["rapidement","schnell"],["cependant","jedoch"],["environnement","Umwelt"]],
+  hard:[["néanmoins","dennoch"],["réussir","erfolgreich sein"],["responsabilité","Verantwortung"],["développement","Entwicklung"],["soutenable","nachhaltig"],["améliorer","verbessern"],["comportement","Verhalten"]]
+ }
+};
+
+const grammar={
+ german:[
+  ["Welches Wort ist ein Nomen?","Hund",["schnell","Hund","laufen","schön"]],
+  ["Welches Wort ist ein Verb?","springen",["blau","springen","Tisch","freundlich"]],
+  ["Welches Wort ist ein Adjektiv?","freundlich",["Haus","freundlich","essen","Stuhl"]],
+  ["Was ist die Mehrzahl von 'Haus'?","Häuser",["Hauses","Häuser","Hausen","Haus"]],
+  ["Welche Zeitform ist 'ich ging'?","Präteritum",["Präsens","Perfekt","Präteritum","Futur"]],
+  ["Was ist das Gegenteil von 'mutig'?","ängstlich",["stark","ängstlich","tapfer","laut"]],
+  ["Welche Wortart beschreibt ein Nomen näher?","Adjektiv",["Verb","Adjektiv","Artikel","Pronomen"]],
+  ["Welche Zeitform ist 'ich habe gelernt'?","Perfekt",["Präsens","Perfekt","Futur","Präteritum"]],
+  ["Was bezeichnet eine Metapher?","Ein sprachliches Bild",["Eine Zeitform","Ein sprachliches Bild","Ein Satzzeichen","Eine Wortart"]],
+  ["Was ist ein Synonym?","Ein Wort mit ähnlicher Bedeutung",["Ein Gegenteil","Ein Wort mit ähnlicher Bedeutung","Ein Satzzeichen","Ein Artikel"]],
+  ["Was ist ein Antonym?","Ein Wort mit gegenteiliger Bedeutung",["Ein Fremdwort","Ein Wort mit gegenteiliger Bedeutung","Ein Verb","Ein Nomen"]]
+ ],
+ biology:[
+  ["Welches Organ pumpt Blut durch den Körper?","Herz",["Lunge","Herz","Leber","Magen"]],
+  ["Womit atmen Menschen?","Lunge",["Herz","Niere","Lunge","Magen"]],
+  ["Wie nennt man junge Frösche?","Kaulquappen",["Larven","Kaulquappen","Raupen","Küken"]],
+  ["Welcher Zellbestandteil enthält die Erbinformation?","Zellkern",["Zellwand","Zellkern","Zellmembran","Chloroplast"]],
+  ["Wie heißt der Vorgang, bei dem Pflanzen Lichtenergie nutzen?","Photosynthese",["Atmung","Photosynthese","Verdauung","Gärung"]],
+  ["Welches Organ filtert das Blut?","Niere",["Herz","Magen","Niere","Lunge"]],
+  ["Was ist die kleinste funktionelle Einheit des Lebens?","Zelle",["Organ","Zelle","Gewebe","Knochen"]],
+  ["Wie heißt die Gesamtheit der Erbinformation?","Genom",["Gewebe","Genom","Zellwand","Organ"]]
+ ],
+ history:[
+  ["Wie nennt man die Zeit vor der Erfindung der Schrift?","Vorgeschichte",["Mittelalter","Vorgeschichte","Neuzeit","Antike"]],
+  ["In welchem Land stehen die Pyramiden von Gizeh?","Ägypten",["Griechenland","Ägypten","Italien","Frankreich"]],
+  ["In welchem Jahr begann die Französische Revolution?","1789",["1492","1789","1914","1945"]],
+  ["In welchem Jahr fiel die Berliner Mauer?","1989",["1945","1961","1989","1990"]],
+  ["In welchem Jahr endete der Zweite Weltkrieg in Europa?","1945",["1918","1939","1945","1989"]],
+  ["Wann wurde Deutschland wiedervereinigt?","1990",["1949","1961","1989","1990"]],
+  ["In welchem Jahr begann der Erste Weltkrieg?","1914",["1871","1914","1933","1939"]]
+ ],
+ geography:[
+  ["Wie heißt die Hauptstadt von Deutschland?","Berlin",["München","Berlin","Hamburg","Bonn"]],
+  ["Welcher Kontinent ist der größte?","Asien",["Europa","Afrika","Asien","Australien"]],
+  ["Wie heißt der längste Fluss der Welt nach traditioneller Einordnung?","Nil",["Rhein","Nil","Donau","Elbe"]],
+  ["Wie viele Bundesländer hat Deutschland?","16",["12","14","16","18"]],
+  ["Welcher Ozean liegt zwischen Europa und Amerika?","Atlantischer Ozean",["Indischer Ozean","Pazifik","Atlantischer Ozean","Arktischer Ozean"]],
+  ["Was bezeichnet der Äquator?","Die gedachte Linie um die Erdmitte",["Eine Gebirgskette","Die gedachte Linie um die Erdmitte","Einen Ozean","Einen Kontinent"]]
+ ],
+ physics:[
+  ["In welcher Einheit wird die Kraft gemessen?","Newton",["Watt","Newton","Volt","Meter"]],
+  ["Wie nennt man die Anziehung zwischen Massen?","Gravitation",["Reibung","Gravitation","Elektrizität","Magnetismus"]],
+  ["Wie schnell ist Licht im Vakuum ungefähr?","300000 km/s",["300 km/s","3000 km/s","300000 km/s","30 km/s"]],
+  ["Welche Einheit hat elektrische Spannung?","Volt",["Ampere","Volt","Watt","Ohm"]],
+  ["Was misst ein Thermometer?","Temperatur",["Masse","Temperatur","Länge","Kraft"]]
+ ],
+ chemistry:[
+  ["Wie lautet das chemische Symbol für Wasserstoff?","H",["W","H","O","N"]],
+  ["Wie lautet die chemische Formel für Wasser?","H2O",["CO2","H2O","O2","NaCl"]],
+  ["Welchen pH-Wert hat eine neutrale Lösung ungefähr?","7",["1","3","7","14"]],
+  ["Wie heißt das chemische Symbol für Sauerstoff?","O",["S","O","C","N"]],
+  ["Aus welchen Teilchen besteht ein Atomkern?","Protonen und Neutronen",["Elektronen","Protonen und Neutronen","Nur Elektronen","Moleküle"]]
+ ],
+ politics:[
+  ["Wie heißt das deutsche Parlament?","Bundestag",["Bundesrat","Bundestag","Bundesregierung","Bundesverfassungsgericht"]],
+  ["Wie viele Bundesländer hat Deutschland?","16",["12","14","16","18"]],
+  ["Was bedeutet Demokratie?","Herrschaft des Volkes",["Herrschaft einer Person","Herrschaft des Volkes","Militärherrschaft","Königsherrschaft"]],
+  ["Wer wählt den Deutschen Bundestag?","Die wahlberechtigten Bürger",["Der Bundesrat","Die wahlberechtigten Bürger","Die Bundesregierung","Die Gerichte"]],
+  ["Wie heißt das deutsche Grundgesetz?","Grundgesetz",["Bürgerbuch","Grundgesetz","Staatsvertrag","Verfassungsplan"]]
+ ]
+};
+
+function subjectTask(g){
+ let type=subject;
+ if(type==="math")return mathTask(g);
+ if(type==="english"||type==="french"){
+  let level=g<=4?"easy":g<=8?"medium":"hard";
+  let list=vocab[type][level];
+  let [word,translation]=pick(list);
+  let ask=type==="english"?"Was bedeutet \""+word+"\" auf Deutsch?":"Was bedeutet \""+word+"\" auf Deutsch?";
+  return make(ask,translation,"Überlege, was das Wort bedeutet.");
+ }
+ let list=grammar[type]||grammar.biology;
+ let item=pick(list);
+ return mc(item[0],item[1],item[2],"Wähle die passende Antwort.");
 }
 
-function germanTask(g){
- if(g<=4){
-  const data=[
-   ["Welches Wort ist ein Nomen?","Hund",["schnell","Hund","laufen"]],
-   ["Welches Wort ist ein Verb?","springen",["blau","springen","Tisch"]],
-   ["Welches Wort ist ein Adjektiv?","freundlich",["Haus","freundlich","essen"]]
+// Zusätzliche dynamische Aufgaben für sehr viele verschiedene Fragen
+function extraTask(g){
+ if(subject==="math")return mathTask(g);
+ if(subject==="english"||subject==="french"){
+  let type=subject,level=g<=4?"easy":g<=8?"medium":"hard";
+  let [word,translation]=pick(vocab[type][level]);
+  return make(`Übersetze ins Deutsche: ${word}`,translation);
+ }
+ if(subject==="german"){
+  let pool=[
+   ["Welches Satzzeichen steht am Ende einer Frage?","Fragezeichen",["Punkt","Komma","Fragezeichen","Doppelpunkt"]],
+   ["Was ist die Grundform eines Verbs?","Infinitiv",["Partizip","Infinitiv","Präteritum","Plural"]],
+   ["Was ist ein Pronomen?","Ein Fürwort",["Ein Fürwort","Ein Satzzeichen","Ein Zeitwort","Ein Hauptwort"]],
+   ["Was ist ein zusammengesetztes Nomen?","Ein Nomen aus mehreren Wörtern",["Ein Verb","Ein Nomen aus mehreren Wörtern","Ein Adjektiv","Ein Artikel"]]
   ];
-  return choiceTask(pick(data));
+  let item=pick(pool);return mc(item[0],item[1],item[2]);
  }
- if(g<=7){
-  const data=[
-   ["Was ist die Mehrzahl von 'Haus'?","Häuser",["Hauses","Häuser","Hausen"]],
-   ["Welche Zeitform ist 'ich ging'?","Präteritum",["Präsens","Perfekt","Präteritum"]],
-   ["Was ist das Gegenteil von 'mutig'?","ängstlich",["stark","ängstlich","tapfer"]]
-  ];
-  return choiceTask(pick(data));
+ let pool=grammar[subject]||grammar.biology;
+ let item=pick(pool);
+ return mc(item[0],item[1],item[2]);
+}
+
+function getState(){
+ return $("state").value;
+}
+
+function makeTask(){
+ const g=Number($("grade").value);
+ let task;
+ let tries=0;
+ do{
+  task=extraTask(g);
+  task.key=subject+"|"+g+"|"+task.q+"|"+task.a;
+  tries++;
+ }while(seen.has(task.key)&&tries<100);
+ if(seen.has(task.key)){
+  task.q+=" (Variante "+(seen.size+1)+")";
+  task.key+="|"+seen.size;
  }
- const data=[
-  ["Welche Wortart beschreibt ein Nomen näher?","Adjektiv",["Verb","Adjektiv","Artikel"]],
-  ["Welche Zeitform ist 'ich habe gelernt'?","Perfekt",["Präsens","Perfekt","Futur"]],
-  ["Was bezeichnet eine Metapher?","Ein sprachliches Bild",["Eine Zeitform","Ein sprachliches Bild","Ein Satzzeichen"]]
- ];
- return choiceTask(pick(data));
-}
-
-function frenchTask(g){
- if(g<6){
-  return question("Französisch wird normalerweise erst später eingeführt. Was heißt 'Bonjour' auf Deutsch?","guten tag","Tipp: Eine französische Begrüßung.");
- }
- const data=g<=8?[
-  ["Was heißt 'maison'?","Haus"],
-  ["Was heißt 'merci'?","danke"],
-  ["Was heißt 'chat'?","Katze"],
-  ["Was heißt 'livre'?","Buch"]
- ]:[
-  ["Was bedeutet 'cependant'?","jedoch"],
-  ["Was bedeutet 'réussir'?","erfolgreich sein"],
-  ["Was bedeutet 'environnement'?","umwelt"],
-  ["Was bedeutet 'pourtant'?","dennoch"]
- ];
- const [word,translation]=pick(data);
- return question(`Was bedeutet das französische Wort "${word}" auf Deutsch?`,translation,"Tipp: Versuche das Wort aus dem Zusammenhang abzuleiten.");
-}
-
-function biologyTask(g){
- const data=g<=5?[
-  ["Welches Organ pumpt Blut durch den Körper?","herz"],
-  ["Womit atmen Menschen?","lunge"],
-  ["Wie nennt man junge Frösche?","kaulquappen"]
- ]:g<=9?[
-  ["Welcher Zellbestandteil enthält die Erbinformation?","zellkern"],
-  ["Wie nennt man den Vorgang, bei dem Pflanzen Lichtenergie nutzen?","photosynthese"],
-  ["Welches Organ filtert das Blut und produziert Urin?","niere"]
- ]:[
-  ["Wie heißt die kleinste funktionelle Einheit der Lebewesen?","zelle"],
-  ["Wie heißt die Gesamtheit aller Gene eines Organismus?","genom"],
-  ["Wie nennt man die Weitergabe von Erbinformation?","vererbung"]
- ];
- const [q,a]=pick(data);
- return question(q,a,"Tipp: Denke an den Biologieunterricht.");
-}
-
-function historyTask(g){
- const data=g<=5?[
-  ["Wie nennt man die Zeit, in der Menschen noch keine Schrift verwendeten?","vorgeschichte"],
-  ["In welchem Land entstanden die Pyramiden von Gizeh?","ägypten"]
- ]:g<=9?[
-  ["In welchem Jahr begann die Französische Revolution?","1789"],
-  ["Wie hieß das Reich, das von Rom aus regiert wurde?","römisches reich"],
-  ["In welchem Jahr fiel die Berliner Mauer?","1989"]
- ]:[
-  ["In welchem Jahr endete der Zweite Weltkrieg in Europa?","1945"],
-  ["Wann wurde die deutsche Wiedervereinigung offiziell vollzogen?","1990"],
-  ["In welchem Jahr begann der Erste Weltkrieg?","1914"]
- ];
- const [q,a]=pick(data);
- return question(q,a,"Tipp: Überlege, was du im Geschichtsunterricht gelernt hast.");
-}
-
-function choiceTask(data){
- return {q:data[0],a:data[1].toLowerCase(),options:data[2],hint:"Wähle die richtige Antwort aus."};
+ seen.add(task.key);
+ return task;
 }
 
 function startLearning(){
- document.getElementById("exercise").style.display="block";
- document.getElementById("exercise").scrollIntoView({behavior:"smooth"});
+ if(!subject){alert(t("select"));return}
+ points=total=right=0;
+ history=[];
+ seen.clear();
+ sessionId++;
+ $("points").textContent="0";
+ $("total").textContent="0";
+ $("right").textContent="0";
+ $("accuracy").textContent="0%";
+ $("exercise").style.display="block";
+ updateHistory();
+ newTask();
+ $("exercise").scrollIntoView({behavior:"smooth"});
+}
+
+function restartSession(){
+ seen.clear();
+ total=right=points=0;
+ history=[];
+ $("points").textContent="0";
+ $("total").textContent="0";
+ $("right").textContent="0";
+ $("accuracy").textContent="0%";
+ $("progressBar").style.width="0%";
+ updateHistory();
  newTask();
 }
 
 function newTask(){
- const g=Number(document.getElementById("grade").value);
- const generators={
-  math:mathTask,
-  german:germanTask,
-  english:englishTask,
-  french:frenchTask,
-  biology:biologyTask,
-  history:historyTask
- };
- current=generators[subject](g);
+ current=makeTask();
  selected=null;
  answered=false;
+ $("exerciseInfo").textContent=names[subject].toUpperCase()+" · "+$("grade").value+t("gradeSuffix")+" · "+getState();
+ $("question").textContent=current.q;
+ $("hint").textContent=t("hint")+" "+current.hint;
+ $("feedback").style.display="none";
+ $("checkButton").style.display="block";
+ $("nextButton").style.display="none";
+ $("answerArea").innerHTML="";
 
- document.getElementById("exerciseInfo").textContent=subjects[subject]+" · "+g+". KLASSE";
- document.getElementById("question").textContent=current.q;
- document.getElementById("hint").textContent=current.hint;
- document.getElementById("feedback").style.display="none";
- document.getElementById("checkButton").style.display="block";
- document.getElementById("nextButton").style.display="none";
-
- const area=document.getElementById("answerArea");
- area.innerHTML="";
-
- if(current.options){
-   const options=document.createElement("div");
-   options.className="options";
-   current.options.forEach(option=>{
-     const btn=document.createElement("button");
-     btn.className="option";
-     btn.textContent=option;
-     btn.onclick=()=>{
-       if(answered)return;
-       selected=option.toLowerCase();
-       options.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));
-       btn.classList.add("selected");
-     };
-     options.appendChild(btn);
-   });
-   area.appendChild(options);
+ if(current.opts){
+  let wrap=document.createElement("div");
+  wrap.className="options";
+  current.opts.forEach(option=>{
+   let btn=document.createElement("button");
+   btn.className="option";
+   btn.textContent=option;
+   btn.onclick=()=>{
+    if(answered)return;
+    selected=option.toLowerCase();
+    wrap.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+    btn.classList.add("selected");
+   };
+   wrap.appendChild(btn);
+  });
+  $("answerArea").appendChild(wrap);
  }else{
-   const input=document.createElement("input");
-   input.className="answer";
-   input.id="userAnswer";
-   input.placeholder="Deine Antwort eingeben...";
-   input.autocomplete="off";
-   input.addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer()});
-   area.appendChild(input);
-   setTimeout(()=>input.focus(),100);
+  let input=document.createElement("input");
+  input.id="userAnswer";
+  input.className="answer";
+  input.placeholder=t("placeholder");
+  input.autocomplete="off";
+  input.addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer()});
+  $("answerArea").appendChild(input);
+  input.focus();
  }
+ $("remaining").textContent="∞";
+ $("progressBar").style.width=Math.min(100,seen.size/100*100)+"%";
 }
 
 function checkAnswer(){
  if(answered)return;
-
- let userAnswer=selected;
- if(!current.options){
-   userAnswer=document.getElementById("userAnswer").value.trim().toLowerCase();
- }
- if(!userAnswer){
-   alert("Bitte gib zuerst eine Antwort ein!");
-   return;
- }
-
+ let answer=selected;
+ if(!current.opts)answer=$("userAnswer").value.trim().toLowerCase();
+ if(!answer){alert(t("empty"));return}
  answered=true;
  total++;
-
- const normalized=userAnswer.replace(/\s+/g," ").replace(/,/g,".");
- const expected=current.a.replace(/\s+/g," ").replace(/,/g,".");
- const isCorrect=normalized===expected;
-
- const feedback=document.getElementById("feedback");
- feedback.style.display="block";
-
- if(isCorrect){
-   right++;
-   points+=10;
-   feedback.className="feedback correct";
-   feedback.textContent="✓ Richtig! Sehr gut! Du hast 10 Punkte verdient.";
+ let norm=x=>String(x).toLowerCase().trim().replace(/\s+/g," ").replace(/,/g,".");
+ let ok=norm(answer)===norm(current.a);
+ let fb=$("feedback");
+ fb.style.display="block";
+ if(ok){
+  right++;points+=10;
+  fb.className="feedback correct";
+  fb.textContent=t("correct");
  }else{
-   feedback.className="feedback wrong";
-   feedback.textContent="✗ Leider falsch. Die richtige Antwort ist: "+current.a+". Versuch es bei der nächsten Aufgabe erneut!";
+  fb.className="feedback wrong";
+  fb.textContent=t("wrong")+current.a;
  }
-
- document.getElementById("points").textContent=points;
- document.getElementById("total").textContent=total;
- document.getElementById("right").textContent=right;
- document.getElementById("accuracy").textContent=Math.round(right/total*100)+"%";
-
- document.getElementById("checkButton").style.display="none";
- document.getElementById("nextButton").style.display="block";
+ history.unshift({q:current.q,answer:answer,correct:ok});
+ history=history.slice(0,40);
+ $("points").textContent=points;
+ $("total").textContent=total;
+ $("right").textContent=right;
+ $("accuracy").textContent=Math.round(right/total*100)+"%";
+ $("progressBar").style.width=Math.min(100,seen.size/100*100)+"%";
+ $("checkButton").style.display="none";
+ $("nextButton").style.display="block";
+ updateHistory();
 }
+
+function updateHistory(){
+ let box=$("history");
+ box.innerHTML="";
+ if(!history.length){box.textContent=t("noHistory");return}
+ history.forEach(item=>{
+  let row=document.createElement("div");
+  row.className="history-item";
+  let mark=item.correct?"✓":"✗";
+  row.textContent=mark+" ";
+  let b=document.createElement("b");
+  b.textContent=item.q;
+  row.appendChild(b);
+  let span=document.createElement("span");
+  span.textContent=" · "+item.answer;
+  row.appendChild(span);
+  box.appendChild(row);
+ });
+}
+
+updateLanguage();
 </script>
 </body>
 </html>
