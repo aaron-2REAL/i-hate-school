@@ -1,125 +1,418 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I HATE SCHOOL</title>
+<title>I HATE SCHOOL – Learning</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #080808;
-    color: white;
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    width: 500px;
-    height: 500px;
-    background: #ff0000;
-    filter: blur(180px);
-    opacity: 0.13;
-    border-radius: 50%;
-}
-
-.container {
-    position: relative;
-    text-align: center;
-    padding: 30px;
-    animation: appear 1.2s ease;
-}
-
-.small {
-    color: #ff3030;
-    letter-spacing: 8px;
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 25px;
-}
-
-h1 {
-    font-size: clamp(55px, 12vw, 125px);
-    font-weight: 1000;
-    line-height: 0.9;
-    letter-spacing: -7px;
-    text-transform: uppercase;
-}
-
-h1 span {
-    display: block;
-    color: #ff2424;
-    text-shadow: 0 0 35px #ff000055;
-}
-
-.subtitle {
-    color: #777;
-    font-size: 14px;
-    letter-spacing: 4px;
-    margin-top: 35px;
-    text-transform: uppercase;
-}
-
-.line {
-    width: 65px;
-    height: 3px;
-    background: #ff2424;
-    margin: 30px auto;
-}
-
-.footer {
-    color: #444;
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@media(max-width: 500px) {
-    h1 { letter-spacing: -3px; }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#ff3030;--bg:#090909;--card:#141414;--muted:#888}
+body{background:var(--bg);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+header{height:75px;border-bottom:1px solid #252525;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#090909ee;z-index:5;backdrop-filter:blur(15px)}
+.logo{font-size:21px;font-weight:1000;letter-spacing:-1px}
+.logo span{color:var(--red)}
+.nav{color:#777;font-size:12px;letter-spacing:2px}
+.hero{text-align:center;padding:65px 20px 40px}
+.tag{color:var(--red);font-size:11px;letter-spacing:5px;font-weight:bold}
+h1{font-size:clamp(43px,8vw,85px);letter-spacing:-5px;margin:17px 0}
+h1 span{color:var(--red)}
+.hero p{color:#777;font-size:14px}
+.container{max-width:1050px;margin:auto;padding:20px}
+.section-title{font-size:19px;margin:35px 0 17px}
+.section-title span{color:var(--red)}
+.panel{background:var(--card);border:1px solid #292929;border-radius:14px;padding:24px}
+select{background:#202020;color:white;border:1px solid #383838;border-radius:9px;padding:14px;width:100%;font-size:15px;outline:none}
+select:focus{border-color:var(--red)}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.subject{background:#141414;border:1px solid #292929;border-radius:12px;padding:20px 12px;cursor:pointer;transition:.2s;text-align:center;color:white}
+.subject:hover,.subject.active{border-color:var(--red);background:#241111;transform:translateY(-3px)}
+.subject .emoji{font-size:29px;margin-bottom:12px}
+.subject h3{font-size:14px}
+.subject small{color:#777;font-size:11px;display:block;margin-top:6px}
+button{border:none;cursor:pointer;font-weight:bold;transition:.2s}
+.primary{background:var(--red);color:white;padding:15px 25px;border-radius:9px;font-size:14px;width:100%;margin-top:18px}
+.primary:hover{background:#d91b1b;transform:translateY(-2px)}
+.exercise{margin-top:30px;display:none}
+.exercise-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.pill{background:#2b1515;color:#ff5555;border-radius:30px;padding:8px 13px;font-size:11px}
+.score{color:#aaa;font-size:13px}
+.question{font-size:23px;font-weight:bold;line-height:1.5;margin:28px 0}
+.answer{width:100%;padding:15px;background:#090909;border:1px solid #333;border-radius:9px;color:white;font-size:16px;outline:none}
+.answer:focus{border-color:var(--red)}
+.options{display:grid;gap:10px;margin-top:20px}
+.option{background:#202020;color:white;border:1px solid #333;padding:15px;border-radius:9px;text-align:left}
+.option:hover{border-color:var(--red)}
+.option.selected{background:#351414;border-color:var(--red)}
+.check{background:var(--red);color:white;border-radius:9px;padding:15px;width:100%;margin-top:17px;font-size:14px}
+.feedback{margin-top:17px;padding:15px;border-radius:9px;display:none;font-size:14px;line-height:1.6}
+.correct{background:#10291b;color:#69e99a}
+.wrong{background:#301515;color:#ff7777}
+.hint{color:#777;font-size:12px;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.stat{background:#141414;border:1px solid #292929;padding:16px;border-radius:10px;text-align:center}
+.stat strong{font-size:25px;color:var(--red);display:block}
+.stat small{color:#777;font-size:11px}
+.next{background:#262626;color:white;padding:13px;border-radius:9px;width:100%;margin-top:10px;display:none}
+footer{text-align:center;color:#444;padding:55px 15px;font-size:11px;letter-spacing:3px}
+@media(max-width:500px){h1{letter-spacing:-3px}.panel{padding:17px}.question{font-size:19px}}
 </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="small">WELCOME TO MY WORLD</div>
+<header>
+  <div class="logo">I HATE <span>SCHOOL.</span></div>
+  <div class="nav">LEARNING PLATFORM</div>
+</header>
 
-    <h1>
-        I HATE
-        <span>SCHOOL.</span>
-    </h1>
+<section class="hero">
+  <div class="tag">WELCOME TO YOUR LEARNING ZONE</div>
+  <h1>LEARN <span>OR DIE.</span></h1>
+  <p>Maybe school isn't that bad. Choose your class and start learning.</p>
+</section>
 
-    <div class="line"></div>
+<main class="container">
 
-    <div class="subtitle">
-        No motivation. No interest. Just tired.
+  <h2 class="section-title">01. <span>Klassenstufe</span> auswählen</h2>
+  <div class="panel">
+    <select id="grade">
+      <option value="1">1. Klasse</option>
+      <option value="2">2. Klasse</option>
+      <option value="3">3. Klasse</option>
+      <option value="4">4. Klasse</option>
+      <option value="5" selected>5. Klasse</option>
+      <option value="6">6. Klasse</option>
+      <option value="7">7. Klasse</option>
+      <option value="8">8. Klasse</option>
+      <option value="9">9. Klasse</option>
+      <option value="10">10. Klasse</option>
+      <option value="11">11. Klasse</option>
+      <option value="12">12. Klasse</option>
+      <option value="13">13. Klasse</option>
+    </select>
+  </div>
+
+  <h2 class="section-title">02. <span>Fach</span> auswählen</h2>
+
+  <div class="subjects">
+    <button class="subject active" data-subject="math">
+      <div class="emoji">📐</div><h3>Mathematik</h3><small>Rechnen & Logik</small>
+    </button>
+    <button class="subject" data-subject="german">
+      <div class="emoji">📖</div><h3>Deutsch</h3><small>Grammatik & Sprache</small>
+    </button>
+    <button class="subject" data-subject="english">
+      <div class="emoji">🇬🇧</div><h3>Englisch</h3><small>Vocabulary & Grammar</small>
+    </button>
+    <button class="subject" data-subject="french">
+      <div class="emoji">🇫🇷</div><h3>Französisch</h3><small>Vocabulaire & Grammaire</small>
+    </button>
+    <button class="subject" data-subject="biology">
+      <div class="emoji">🧬</div><h3>Biologie</h3><small>Natur & Körper</small>
+    </button>
+    <button class="subject" data-subject="history">
+      <div class="emoji">🏛️</div><h3>Geschichte</h3><small>Vergangenheit</small>
+    </button>
+  </div>
+
+  <button class="primary" onclick="startLearning()">LERNEN STARTEN →</button>
+
+  <section class="exercise" id="exercise">
+    <div class="exercise-head">
+      <span class="pill" id="exerciseInfo">MATHEMATIK · 5. KLASSE</span>
+      <span class="score">Punkte: <strong id="points">0</strong></span>
     </div>
 
-    <div class="footer" style="margin-top:60px">
-        TOO MUCH HOMEWORK. NOT ENOUGH LIFE.
+    <div class="panel">
+      <div style="color:#777;font-size:11px;letter-spacing:3px">DEINE AUFGABE</div>
+      <div class="question" id="question">Aufgabe wird geladen...</div>
+      <div id="answerArea"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="hint" id="hint"></div>
+      <button class="check" id="checkButton" onclick="checkAnswer()">ANTWORT ÜBERPRÜFEN</button>
+      <button class="next" id="nextButton" onclick="newTask()">NÄCHSTE AUFGABE →</button>
     </div>
-</div>
 
+    <div class="stats">
+      <div class="stat"><strong id="total">0</strong><small>BEARBEITET</small></div>
+      <div class="stat"><strong id="right">0</strong><small>RICHTIG</small></div>
+      <div class="stat"><strong id="accuracy">0%</strong><small>QUOTE</small></div>
+    </div>
+  </section>
+</main>
+
+<footer>I HATE SCHOOL. · BUT KNOWLEDGE IS POWER.</footer>
+
+<script>
+let subject = "math";
+let points = 0, total = 0, right = 0;
+let current = null;
+let selected = null;
+let answered = false;
+
+const subjects = {
+ math:"MATHEMATIK",
+ german:"DEUTSCH",
+ english:"ENGLISCH",
+ french:"FRANZÖSISCH",
+ biology:"BIOLOGIE",
+ history:"GESCHICHTE"
+};
+
+document.querySelectorAll(".subject").forEach(button=>{
+ button.addEventListener("click",()=>{
+   document.querySelectorAll(".subject").forEach(b=>b.classList.remove("active"));
+   button.classList.add("active");
+   subject=button.dataset.subject;
+ });
+});
+
+const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+const pick=arr=>arr[rand(0,arr.length-1)];
+
+function question(q,a,hint){
+ return {q,a:String(a).toLowerCase().trim(),hint};
+}
+
+function mathTask(g){
+ let a,b,op,answer;
+
+ if(g<=2){
+   a=rand(1,20); b=rand(1,20);
+   op=pick(["+","-"]);
+   if(op==="-" && b>a)[a,b]=[b,a];
+   answer=op==="+"?a+b:a-b;
+   return question(`${a} ${op} ${b} = ?`,answer,"Tipp: Rechne Schritt für Schritt.");
+ }
+ if(g<=4){
+   a=rand(10,100); b=rand(2,20);
+   op=pick(["+","-","×"]);
+   if(op==="-") {if(b>a)[a,b]=[b,a];answer=a-b}
+   else if(op==="+")answer=a+b;
+   else answer=a*b;
+   return question(`${a} ${op} ${b} = ?`,answer,"Tipp: Achte auf das Rechenzeichen.");
+ }
+ if(g<=6){
+   a=rand(2,12); b=rand(2,12);
+   op=pick(["×","÷","+"]);
+   if(op==="×")answer=a*b;
+   if(op==="÷"){answer=a;b=a*rand(2,12)}
+   if(op==="+")answer=a+b;
+   return question(`${a} ${op} ${b} = ?`,answer,"Tipp: Überlege dir die passende Rechenregel.");
+ }
+ if(g<=8){
+   a=rand(2,15);b=rand(2,15);
+   op=pick(["+","-","×"]);
+   if(op==="+")answer=a+b;
+   if(op==="×")answer=a*b;
+   if(op==="-"){if(b>a)[a,b]=[b,a];answer=a-b}
+   return question(`${a} ${op} ${b} = ?`,answer,"Tipp: Prüfe dein Ergebnis noch einmal.");
+ }
+ if(g<=10){
+   a=rand(2,15);b=rand(1,20);
+   return question(`Löse die Gleichung: x + ${a} = ${a+b}. Wie groß ist x?`,b,"Tipp: Bringe die Zahl auf die andere Seite.");
+ }
+ if(g<=12){
+   a=rand(2,12);b=rand(2,12);
+   return question(`Löse: ${a}x = ${a*b}. Wie groß ist x?`,b,"Tipp: Teile beide Seiten durch den Koeffizienten.");
+ }
+ a=rand(2,8);b=rand(1,10);
+ return question(`Löse die Gleichung: x² = ${a*a}. Was ist die positive Lösung?`,a,"Tipp: Ziehe die Quadratwurzel.");
+}
+
+function englishTask(g){
+ const data = g<=4 ? [
+  ["house","Haus"],["cat","Katze"],["school","Schule"],["water","Wasser"],["book","Buch"]
+ ] : g<=7 ? [
+  ["beautiful","schön"],["always","immer"],["because","weil"],["journey","Reise"],["weather","Wetter"]
+ ] : [
+  ["although","obwohl"],["environment","Umwelt"],["achievement","Leistung"],["reliable","zuverlässig"],["opportunity","Gelegenheit"]
+ ];
+ const [word,translation]=pick(data);
+ return question(`Was bedeutet das englische Wort "${word}" auf Deutsch?`,translation,"Tipp: Überlege, in welchem Zusammenhang du das Wort kennst.");
+}
+
+function germanTask(g){
+ if(g<=4){
+  const data=[
+   ["Welches Wort ist ein Nomen?","Hund",["schnell","Hund","laufen"]],
+   ["Welches Wort ist ein Verb?","springen",["blau","springen","Tisch"]],
+   ["Welches Wort ist ein Adjektiv?","freundlich",["Haus","freundlich","essen"]]
+  ];
+  return choiceTask(pick(data));
+ }
+ if(g<=7){
+  const data=[
+   ["Was ist die Mehrzahl von 'Haus'?","Häuser",["Hauses","Häuser","Hausen"]],
+   ["Welche Zeitform ist 'ich ging'?","Präteritum",["Präsens","Perfekt","Präteritum"]],
+   ["Was ist das Gegenteil von 'mutig'?","ängstlich",["stark","ängstlich","tapfer"]]
+  ];
+  return choiceTask(pick(data));
+ }
+ const data=[
+  ["Welche Wortart beschreibt ein Nomen näher?","Adjektiv",["Verb","Adjektiv","Artikel"]],
+  ["Welche Zeitform ist 'ich habe gelernt'?","Perfekt",["Präsens","Perfekt","Futur"]],
+  ["Was bezeichnet eine Metapher?","Ein sprachliches Bild",["Eine Zeitform","Ein sprachliches Bild","Ein Satzzeichen"]]
+ ];
+ return choiceTask(pick(data));
+}
+
+function frenchTask(g){
+ if(g<6){
+  return question("Französisch wird normalerweise erst später eingeführt. Was heißt 'Bonjour' auf Deutsch?","guten tag","Tipp: Eine französische Begrüßung.");
+ }
+ const data=g<=8?[
+  ["Was heißt 'maison'?","Haus"],
+  ["Was heißt 'merci'?","danke"],
+  ["Was heißt 'chat'?","Katze"],
+  ["Was heißt 'livre'?","Buch"]
+ ]:[
+  ["Was bedeutet 'cependant'?","jedoch"],
+  ["Was bedeutet 'réussir'?","erfolgreich sein"],
+  ["Was bedeutet 'environnement'?","umwelt"],
+  ["Was bedeutet 'pourtant'?","dennoch"]
+ ];
+ const [word,translation]=pick(data);
+ return question(`Was bedeutet das französische Wort "${word}" auf Deutsch?`,translation,"Tipp: Versuche das Wort aus dem Zusammenhang abzuleiten.");
+}
+
+function biologyTask(g){
+ const data=g<=5?[
+  ["Welches Organ pumpt Blut durch den Körper?","herz"],
+  ["Womit atmen Menschen?","lunge"],
+  ["Wie nennt man junge Frösche?","kaulquappen"]
+ ]:g<=9?[
+  ["Welcher Zellbestandteil enthält die Erbinformation?","zellkern"],
+  ["Wie nennt man den Vorgang, bei dem Pflanzen Lichtenergie nutzen?","photosynthese"],
+  ["Welches Organ filtert das Blut und produziert Urin?","niere"]
+ ]:[
+  ["Wie heißt die kleinste funktionelle Einheit der Lebewesen?","zelle"],
+  ["Wie heißt die Gesamtheit aller Gene eines Organismus?","genom"],
+  ["Wie nennt man die Weitergabe von Erbinformation?","vererbung"]
+ ];
+ const [q,a]=pick(data);
+ return question(q,a,"Tipp: Denke an den Biologieunterricht.");
+}
+
+function historyTask(g){
+ const data=g<=5?[
+  ["Wie nennt man die Zeit, in der Menschen noch keine Schrift verwendeten?","vorgeschichte"],
+  ["In welchem Land entstanden die Pyramiden von Gizeh?","ägypten"]
+ ]:g<=9?[
+  ["In welchem Jahr begann die Französische Revolution?","1789"],
+  ["Wie hieß das Reich, das von Rom aus regiert wurde?","römisches reich"],
+  ["In welchem Jahr fiel die Berliner Mauer?","1989"]
+ ]:[
+  ["In welchem Jahr endete der Zweite Weltkrieg in Europa?","1945"],
+  ["Wann wurde die deutsche Wiedervereinigung offiziell vollzogen?","1990"],
+  ["In welchem Jahr begann der Erste Weltkrieg?","1914"]
+ ];
+ const [q,a]=pick(data);
+ return question(q,a,"Tipp: Überlege, was du im Geschichtsunterricht gelernt hast.");
+}
+
+function choiceTask(data){
+ return {q:data[0],a:data[1].toLowerCase(),options:data[2],hint:"Wähle die richtige Antwort aus."};
+}
+
+function startLearning(){
+ document.getElementById("exercise").style.display="block";
+ document.getElementById("exercise").scrollIntoView({behavior:"smooth"});
+ newTask();
+}
+
+function newTask(){
+ const g=Number(document.getElementById("grade").value);
+ const generators={
+  math:mathTask,
+  german:germanTask,
+  english:englishTask,
+  french:frenchTask,
+  biology:biologyTask,
+  history:historyTask
+ };
+ current=generators[subject](g);
+ selected=null;
+ answered=false;
+
+ document.getElementById("exerciseInfo").textContent=subjects[subject]+" · "+g+". KLASSE";
+ document.getElementById("question").textContent=current.q;
+ document.getElementById("hint").textContent=current.hint;
+ document.getElementById("feedback").style.display="none";
+ document.getElementById("checkButton").style.display="block";
+ document.getElementById("nextButton").style.display="none";
+
+ const area=document.getElementById("answerArea");
+ area.innerHTML="";
+
+ if(current.options){
+   const options=document.createElement("div");
+   options.className="options";
+   current.options.forEach(option=>{
+     const btn=document.createElement("button");
+     btn.className="option";
+     btn.textContent=option;
+     btn.onclick=()=>{
+       if(answered)return;
+       selected=option.toLowerCase();
+       options.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));
+       btn.classList.add("selected");
+     };
+     options.appendChild(btn);
+   });
+   area.appendChild(options);
+ }else{
+   const input=document.createElement("input");
+   input.className="answer";
+   input.id="userAnswer";
+   input.placeholder="Deine Antwort eingeben...";
+   input.autocomplete="off";
+   input.addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer()});
+   area.appendChild(input);
+   setTimeout(()=>input.focus(),100);
+ }
+}
+
+function checkAnswer(){
+ if(answered)return;
+
+ let userAnswer=selected;
+ if(!current.options){
+   userAnswer=document.getElementById("userAnswer").value.trim().toLowerCase();
+ }
+ if(!userAnswer){
+   alert("Bitte gib zuerst eine Antwort ein!");
+   return;
+ }
+
+ answered=true;
+ total++;
+
+ const normalized=userAnswer.replace(/\s+/g," ").replace(/,/g,".");
+ const expected=current.a.replace(/\s+/g," ").replace(/,/g,".");
+ const isCorrect=normalized===expected;
+
+ const feedback=document.getElementById("feedback");
+ feedback.style.display="block";
+
+ if(isCorrect){
+   right++;
+   points+=10;
+   feedback.className="feedback correct";
+   feedback.textContent="✓ Richtig! Sehr gut! Du hast 10 Punkte verdient.";
+ }else{
+   feedback.className="feedback wrong";
+   feedback.textContent="✗ Leider falsch. Die richtige Antwort ist: "+current.a+". Versuch es bei der nächsten Aufgabe erneut!";
+ }
+
+ document.getElementById("points").textContent=points;
+ document.getElementById("total").textContent=total;
+ document.getElementById("right").textContent=right;
+ document.getElementById("accuracy").textContent=Math.round(right/total*100)+"%";
+
+ document.getElementById("checkButton").style.display="none";
+ document.getElementById("nextButton").style.display="block";
+}
+</script>
 </body>
 </html>
